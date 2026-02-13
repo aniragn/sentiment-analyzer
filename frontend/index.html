@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Sentiment Analysis Dashboard</h1>
+            <p class="subtitle">Analyze the emotional tone of your text using AI</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Single Text Analysis -->
+            <section class="card">
+                <h2>📝 Analyze Text</h2>
+                <div class="input-group">
+                    <textarea 
+                        id="textInput" 
+                        placeholder="Enter your text here... (e.g., 'I love this product! It's amazing and works perfectly.')"
+                        rows="5"
+                    ></textarea>
+                    <div class="button-group">
+                        <button id="analyzeBtn" class="btn btn-primary">Analyze Sentiment</button>
+                        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Results Display -->
+                <div id="results" class="results hidden">
+                    <h3>Analysis Results</h3>
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <div class="result-label">Sentiment</div>
+                            <div id="sentimentValue" class="result-value"></div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">Polarity Score</div>
+                            <div id="polarityValue" class="result-value"></div>
+                            <div class="polarity-bar">
+                                <div id="polarityIndicator" class="polarity-indicator"></div>
+                            </div>
+                            <div class="polarity-labels">
+                                <span>Negative (-1)</span>
+                                <span>Neutral (0)</span>
+                                <span>Positive (+1)</span>
+                            </div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">Subjectivity</div>
+                            <div id="subjectivityValue" class="result-value"></div>
+                            <div id="subjectivityLevel" class="subjectivity-level"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Batch Analysis -->
+            <section class="card">
+                <h2>📊 Batch Analysis</h2>
+                <div class="input-group">
+                    <textarea 
+                        id="batchInput" 
+                        placeholder="Enter multiple texts (one per line)...&#10;Example:&#10;This is great!&#10;I'm feeling sad today.&#10;The weather is okay."
+                        rows="6"
+                    ></textarea>
+                    <button id="batchAnalyzeBtn" class="btn btn-primary">Analyze Batch</button>
+                </div>
+
+                <div id="batchResults" class="batch-results hidden">
+                    <h3>Batch Results</h3>
+                    <div id="batchResultsList"></div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="card">
+                <h2>📈 Statistics</h2>
+                <button id="loadStatsBtn" class="btn btn-secondary">Load Statistics</button>
+                
+                <div id="statistics" class="statistics hidden">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Analyses</div>
+                            <div id="totalAnalyses" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Avg Polarity</div>
+                            <div id="avgPolarity" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Avg Subjectivity</div>
+                            <div id="avgSubjectivity" class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="sentiment-distribution">
+                        <h4>Sentiment Distribution</h4>
+                        <div id="distributionChart" class="chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History -->
+            <section class="card">
+                <h2>📜 Recent History</h2>
+                <button id="loadHistoryBtn" class="btn btn-secondary">Load History</button>
+                
+                <div id="history" class="history hidden">
+                    <div id="historyList"></div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Powered by TextBlob & Docker 🐳</p>
+        </footer>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
